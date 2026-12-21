@@ -1,9 +1,24 @@
 
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 
-export default function Navbar() {
+function ThemeToggle({ isLightTheme, onToggleTheme }) {
+  return (
+    <button
+      type="button"
+      onClick={onToggleTheme}
+      aria-pressed={isLightTheme}
+      aria-label={`Switch to ${isLightTheme ? "dark" : "light"} mode`}
+      title={`Switch to ${isLightTheme ? "dark" : "light"} mode`}
+      className="theme-toggle rounded-xl border border-white/20 p-2 text-slate-300 transition hover:bg-white/5 hover:text-white"
+    >
+      {isLightTheme ? <Sun size={20} /> : <Moon size={20} />}
+    </button>
+  );
+}
+
+export default function Navbar({ isLightTheme, onToggleTheme }) {
   const [isOpen, setIsOpen] = useState(false);
 
   const links = [
@@ -36,6 +51,10 @@ export default function Navbar() {
         </div>
 
         <div className="hidden md:flex items-center gap-3">
+          <ThemeToggle
+            isLightTheme={isLightTheme}
+            onToggleTheme={onToggleTheme}
+          />
           <a
             href="/KavishkaRanaweera-CV.pdf"
             target="_blank"
@@ -83,6 +102,27 @@ export default function Navbar() {
               {link.name}
             </a>
           ))}
+          <div className="flex items-center gap-3 pt-2">
+            <ThemeToggle
+              isLightTheme={isLightTheme}
+              onToggleTheme={onToggleTheme}
+            />
+            <a
+              href="/KavishkaRanaweera-CV.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="secondary-button px-5 py-2 border border-white/20 rounded-xl text-white font-medium"
+            >
+              Resume
+            </a>
+            <a
+              href="#contact"
+              onClick={() => setIsOpen(false)}
+              className="primary-button px-5 py-2 rounded-xl text-white font-medium"
+            >
+              Let's Talk
+            </a>
+          </div>
         </motion.div>
       )}
       </AnimatePresence>

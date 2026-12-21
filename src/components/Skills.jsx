@@ -13,12 +13,12 @@ const skillCategories = [
   {
     title: "Programming Languages",
     icon: Code2,
-    skills: ["C#", "Java", "JavaScript"],
+    skills: ["C#", "Java", "JavaScript", "Python"],
   },
   {
     title: "Frontend Development",
     icon: Globe,
-    skills: ["React.js", "HTML", "CSS", "Tailwind CSS"],
+    skills: ["React.js", "React Router", "HTML", "CSS", "Tailwind CSS"],
   },
   {
     title: "Mobile Development",
@@ -35,6 +35,9 @@ const skillCategories = [
       "REST APIs",
       "JWT",
       "bcryptjs",
+      "Supabase",
+      "Java Servlets",
+      "JSP",
     ],
   },
   {
@@ -45,7 +48,7 @@ const skillCategories = [
   {
     title: "Tools & Technologies",
     icon: Wrench,
-    skills: ["Git", "GitHub", "VS Code", "Multer"],
+    skills: ["Git", "GitHub", "VS Code", "Multer", "NumPy", "Pandas", "Scikit-learn"],
   },
 ];
 

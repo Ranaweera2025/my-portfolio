@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -20,6 +20,7 @@ function ThemeToggle({ isLightTheme, onToggleTheme }) {
 
 export default function Navbar({ isLightTheme, onToggleTheme }) {
   const [isOpen, setIsOpen] = useState(false);
+  const menuToggleRef = useRef(null);
 
   const navigateFromMobileMenu = (event, href) => {
     const target = document.getElementById(href.slice(1));
@@ -27,14 +28,15 @@ export default function Navbar({ isLightTheme, onToggleTheme }) {
 
     event.preventDefault();
     window.history.pushState(null, "", href);
+    menuToggleRef.current?.focus({ preventScroll: true });
     setIsOpen(false);
-    window.requestAnimationFrame(() => {
+    window.setTimeout(() => {
       target.scrollIntoView({
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
           ? "instant"
           : "smooth",
       });
-    });
+    }, 250);
   };
 
   const links = [
@@ -88,6 +90,7 @@ export default function Navbar({ isLightTheme, onToggleTheme }) {
         </div>
 
         <button
+          ref={menuToggleRef}
           className="lg:hidden text-white p-2 rounded-lg hover:bg-white/5 transition"
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? "Close navigation" : "Open navigation"}

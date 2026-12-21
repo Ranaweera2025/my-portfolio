@@ -35,12 +35,22 @@ export default function Navbar() {
           ))}
         </div>
 
-        <a
-          href="#contact"
-          className="primary-button hidden md:block px-5 py-2 rounded-xl text-white font-medium"
-        >
-          Let's Talk
-        </a>
+        <div className="hidden md:flex items-center gap-3">
+          <a
+            href="/KavishkaRanaweera-CV.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="secondary-button px-5 py-2 border border-white/20 rounded-xl text-white font-medium"
+          >
+            Resume
+          </a>
+          <a
+            href="#contact"
+            className="primary-button px-5 py-2 rounded-xl text-white font-medium"
+          >
+            Let's Talk
+          </a>
+        </div>
 
         <button
           className="md:hidden text-white p-2 rounded-lg hover:bg-white/5 transition"

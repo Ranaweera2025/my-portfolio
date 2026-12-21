@@ -21,6 +21,22 @@ function ThemeToggle({ isLightTheme, onToggleTheme }) {
 export default function Navbar({ isLightTheme, onToggleTheme }) {
   const [isOpen, setIsOpen] = useState(false);
 
+  const navigateFromMobileMenu = (event, href) => {
+    const target = document.getElementById(href.slice(1));
+    if (!target) return;
+
+    event.preventDefault();
+    window.history.pushState(null, "", href);
+    setIsOpen(false);
+    window.requestAnimationFrame(() => {
+      target.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+    });
+  };
+
   const links = [
     { name: "Home", href: "#home" },
     { name: "About", href: "#about" },
@@ -96,7 +112,7 @@ export default function Navbar({ isLightTheme, onToggleTheme }) {
             <a
               key={link.name}
               href={link.href}
-              onClick={() => setIsOpen(false)}
+              onClick={(event) => navigateFromMobileMenu(event, link.href)}
               className="text-slate-300 hover:text-blue-300 transition-colors"
             >
               {link.name}
@@ -118,7 +134,7 @@ export default function Navbar({ isLightTheme, onToggleTheme }) {
             </a>
             <a
               href="#contact"
-              onClick={() => setIsOpen(false)}
+              onClick={(event) => navigateFromMobileMenu(event, "#contact")}
               className="primary-button px-5 py-2 rounded-xl text-white font-medium"
             >
               Let's Talk

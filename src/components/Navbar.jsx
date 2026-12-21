@@ -38,7 +38,7 @@ export default function Navbar({ isLightTheme, onToggleTheme }) {
           KR<span className="accent-text">.</span>
         </a>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-8">
           {links.map((link) => (
             <a
               key={link.name}
@@ -50,7 +50,7 @@ export default function Navbar({ isLightTheme, onToggleTheme }) {
           ))}
         </div>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <ThemeToggle
             isLightTheme={isLightTheme}
             onToggleTheme={onToggleTheme}
@@ -72,7 +72,7 @@ export default function Navbar({ isLightTheme, onToggleTheme }) {
         </div>
 
         <button
-          className="md:hidden text-white p-2 rounded-lg hover:bg-white/5 transition"
+          className="lg:hidden text-white p-2 rounded-lg hover:bg-white/5 transition"
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={isOpen}
@@ -90,7 +90,7 @@ export default function Navbar({ isLightTheme, onToggleTheme }) {
           animate={{ opacity: 1, height: "auto" }}
           exit={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.22, ease: "easeOut" }}
-          className="md:hidden px-6 pb-5 flex flex-col gap-4 overflow-hidden border-t border-white/[0.06]"
+          className="mobile-navigation-panel lg:hidden bg-slate-950 px-6 pb-5 flex flex-col gap-4 overflow-hidden border-t border-white/[0.06]"
         >
           {links.map((link) => (
             <a
@@ -111,6 +111,7 @@ export default function Navbar({ isLightTheme, onToggleTheme }) {
               href="/KavishkaRanaweera-CV.pdf"
               target="_blank"
               rel="noreferrer"
+              onClick={() => setIsOpen(false)}
               className="secondary-button px-5 py-2 border border-white/20 rounded-xl text-white font-medium"
             >
               Resume

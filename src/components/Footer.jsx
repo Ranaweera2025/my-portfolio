@@ -29,7 +29,7 @@ export default function Footer() {
           </a>
 
           <a
-            href="YOUR_LINKEDIN_URL"
+            href="https://www.linkedin.com/in/kavishka-ranaweera-291846401/"
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"

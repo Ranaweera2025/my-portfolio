@@ -1,6 +1,6 @@
 
 import { motion } from "framer-motion";
-import profilePhoto from "../assets/profile-photo.png";
+import profilePhoto from "../assets/profile-photo.jpeg";
 
 export default function Hero() {
   return (
@@ -68,7 +68,7 @@ export default function Hero() {
   </a>
 
   <a
-    href="YOUR_LINKEDIN_URL"
+    href="https://www.linkedin.com/in/kavishka-ranaweera-291846401/"
     target="_blank"
     rel="noreferrer"
     aria-label="LinkedIn"

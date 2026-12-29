@@ -74,7 +74,7 @@ export default function Navbar({ isLightTheme, onToggleTheme }) {
             onToggleTheme={onToggleTheme}
           />
           <a
-            href="/KavishkaRanaweera-CV.pdf"
+            href="public/KavishkaRanaweera-CV.pdf"
             target="_blank"
             rel="noreferrer"
             className="secondary-button px-5 py-2 border border-white/20 rounded-xl text-white font-medium"
@@ -127,7 +127,7 @@ export default function Navbar({ isLightTheme, onToggleTheme }) {
               onToggleTheme={onToggleTheme}
             />
             <a
-              href="/KavishkaRanaweera-CV.pdf"
+              href="public/KavishkaRanaweera-CV.pdf"
               target="_blank"
               rel="noreferrer"
               onClick={() => setIsOpen(false)}

@@ -136,6 +136,15 @@ export default function Navbar({ isLightTheme, onToggleTheme }) {
               Resume
             </a>
             <a
+              href="https://www.linkedin.com/in/kavishka-ranaweera-291846401/"
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setIsOpen(false)}
+              className="secondary-button px-5 py-2 border border-white/20 rounded-xl text-white font-medium"
+            >
+              LinkedIn
+            </a>
+            <a
               href="#contact"
               onClick={(event) => navigateFromMobileMenu(event, "#contact")}
               className="primary-button px-5 py-2 rounded-xl text-white font-medium"
